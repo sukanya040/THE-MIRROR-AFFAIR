@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Mirror Affair</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="app-name">
+        <h1>The Mirror Affair</h1>
+        <p>Fashion • Electronics • Lifestyle</p>
+    </div>
+</header>
+
+<div class="categories">
+    <div class="category" onclick="showProducts('electronics')">Electronics</div>
+    <div class="category" onclick="showProducts('clothing')">Clothing</div>
+    <div class="category" onclick="showProducts('accessories')">Accessories</div>
+</div>
+
+<!-- Products Grid -->
+<div class="products" id="products-grid">
+    <!-- Products will appear here -->
+</div>
+
+<script>
+const productsData = {
+    electronics: [
+        {name:"Smart Phone", price:15000, img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?fit=crop&w=400&h=300"},
+        {name:"Laptop", price:55000, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?fit=crop&w=400&h=300"},
+        {name:"Headphones", price:2000, img:"https://tse2.mm.bing.net/th/id/OIP.5G3wvrDXmvzhfuYyC2htCAHaGT?pid=Api&P=0&h=180"},
+        {name:"Smart Watch", price:3000, img:"https://tse4.mm.bing.net/th/id/OIP.YmsD3Gih-BRWaETvycMp4wHaH4?pid=Api&P=0&h=180"},
+        {name:"Tablet", price:18000, img:"https://tse2.mm.bing.net/th/id/OIP.46ocIXgv9KM8YMUXXu42bAHaHP?pid=Api&P=0&h=180"},
+        {name:"Camera", price:25000, img:"https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?fit=crop&w=400&h=300"}
+    ],
+    clothing: [
+        {name:"T-Shirt", price:500, img:"https://tse2.mm.bing.net/th/id/OIP.tsasFaiUqvnXT9Qz7FvbBgHaHa?pid=Api&P=0&h=180"},
+        {name:"Jeans", price:1200, img:"https://tse3.mm.bing.net/th/id/OIP.gf-yqIHM5HyIyehDZzCHHQHaJ4?pid=Api&P=0&h=180"},
+        {name:"Jacket", price:2500, img:"https://tse4.mm.bing.net/th/id/OIP.K9PR_5PYSc5kY7NEjF6gtAHaJ4?pid=Api&P=0&h=180"},
+        {name:"Sneakers", price:3000, img:"https://tse1.mm.bing.net/th/id/OIP.VL8BX18EE5IWDmhsXyhlcQHaJZ?pid=Api&P=0&h=180"},
+        {name:"Dress", price:2200, img:"https://tse4.mm.bing.net/th/id/OIP.DvYcj11EKj_LExnXfTEhKAHaLG?pid=Api&P=0&h=180"},
+        {name:"Skirt", price:1500, img:"https://tse2.mm.bing.net/th/id/OIP.cteD-UkbjH3DRuQA7-J-IQHaJ4?pid=Api&P=0&h=180"}
+    ],
+    accessories: [
+        {name:"Sunglasses", price:800, img:"https://tse2.mm.bing.net/th/id/OIP.h-KULVuc8M-Je-oJD7qQfwHaE5?pid=Api&P=0&h=180"},
+        {name:"Watch", price:3500, img:"https://tse1.mm.bing.net/th/id/OIP._H0oo-AmXn6V1bq_lbSXFgHaFj?pid=Api&P=0&h=180"},
+        {name:"Cap", price:400, img:"https://tse4.mm.bing.net/th/id/OIP.lWedS4LiY3H1c0yIcKp50gHaFj?pid=Api&P=0&h=180"},
+        {name:"Handbag", price:2500, img:"https://tse4.mm.bing.net/th/id/OIP.J0H64soGxaPaB75xrWwbigHaHa?pid=Api&P=0&h=180"}
+    ]
+};
+
+function showProducts(category) {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = ""; // Clear previous products
+    productsData[category].forEach(product => {
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        div.innerHTML = `
+            <img src="${product.img}">
+            <h3>${product.name}</h3>
+            <p>₹${product.price}</p>
+        `;
+        grid.appendChild(div);
+    });
+}
+</script>
+
+</body>
+</html>
